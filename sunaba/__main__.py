@@ -44,6 +44,12 @@ def main() -> None:
       required=False,
     )
     parser.add_argument(
+      "-u",
+      "--user",
+      help="Guest name of the user",
+      required=False,
+    )
+    parser.add_argument(
       "-d",
       "--display",
       action="store_true",
@@ -111,8 +117,8 @@ Additionally, there are certain "helper" arguments that are expanded if used in 
     return parser
 
   parser = get_parser()
-  sandbox = Sunaba()
   args = parser.parse_args()
+  sandbox = Sunaba(homedir=args.homedir or None, user=args.user or None)
   if not args.command:
     parser.error("missing command after '--'")
 
