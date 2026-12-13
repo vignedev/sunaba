@@ -27,7 +27,7 @@ def main() -> None:
       lambda sandbox, args: sandbox.dev_bind(args[0], ignore_errors=True),
     ),
     "--pass-cwd": (0, lambda sandbox, args: sandbox.bind(Path.cwd()).chdir(Path.cwd())),
-    "--pass-ro-cwd": (
+    "--ro-pass-cwd": (
       0,
       lambda sandbox, args: sandbox.bind(Path.cwd(), readonly=True).chdir(Path.cwd()),
     ),
