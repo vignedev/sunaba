@@ -10,3 +10,6 @@ sunaba = "sunaba.__main__:main"
 
 [tool.ruff]
 indent-width = 2
+
+[tool.setuptools.packages.find]
+include = ["sunaba"]
