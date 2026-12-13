@@ -1,5 +1,6 @@
 def main() -> None:
   import argparse
+  import os
   from collections.abc import Callable
   from pathlib import Path
 
@@ -118,7 +119,9 @@ Additionally, there are certain "helper" arguments that are expanded if used in 
 
   parser = get_parser()
   args = parser.parse_args()
-  sandbox = Sunaba(homedir=args.homedir or None, user=args.user or None)
+  sandbox = Sunaba(
+    homedir=args.homedir or os.environ.get("SANDBOX_DIR"), user=args.user or None
+  )
   if not args.command:
     parser.error("missing command after '--'")
 
