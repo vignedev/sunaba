@@ -42,7 +42,7 @@ class Sunaba(Bwrap):
     # set up the homedir
     if homedir:
       host_home = pathlib.Path(homedir).absolute()
-      host_home.mkdir(exist_ok=True)
+      host_home.mkdir(parents=True, exist_ok=True)
       self.bind(host_home, self.guest_home)
     else:
       self.tmpfs(self.guest_home)
