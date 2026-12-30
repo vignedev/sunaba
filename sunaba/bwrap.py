@@ -1,4 +1,5 @@
 import os
+import subprocess
 import typing
 
 from .utils import StrPath, abspath
@@ -150,6 +151,12 @@ class Bwrap:
     return "\n".join(lines)
 
   # final runner
-  def run(self, arg0: str, argv: list[str] | None = None):
+  def run(
+    self, arg0: str, argv: list[str] | None = None, popen=True
+  ) -> None | subprocess.Popen:
     final = [BWRAP_EXECUTABLE, *self.arguments, "--", arg0, *(argv or [])]
-    os.execvp(BWRAP_EXECUTABLE, final)
+
+    if popen:
+      return subprocess.Popen(final)
+    else:
+      os.execvp(BWRAP_EXECUTABLE, final)
