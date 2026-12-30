@@ -63,6 +63,31 @@ class Bwrap:
       "dev-bind", src=src, dest=dest or src, readonly=False, ignore_errors=ignore_errors
     )
 
+  # overlays
+  def overlay(
+    self,
+    srcdir: StrPath | list[StrPath],
+    dest: StrPath,
+    readonly: bool,
+    rw: tuple[StrPath, StrPath] | None = None,
+  ):
+    for src in (
+      srcdir
+      if isinstance(srcdir, typing.Sequence)
+      and not isinstance(srcdir, StrPath.__value__)
+      else [srcdir]
+    ):
+      self.append_arg("overlay-src", str(src))
+
+    if readonly:
+      self.append_arg("ro-overlay", str(dest))
+    else:
+      if rw is None:
+        self.append_arg("tmp-overlay", str(dest))
+      else:  # is a tuple[rwsrc, workdir]
+        rwsrc, workdir = rw
+        self.append_arg("overlay", str(rwsrc), str(workdir))
+
   # environments
   def unset_env(self, key: str) -> typing.Self:
     self.environ.pop(key, None)
