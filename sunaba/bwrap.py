@@ -157,6 +157,6 @@ class Bwrap:
     final = [BWRAP_EXECUTABLE, *self.arguments, "--", arg0, *(argv or [])]
 
     if popen:
-      return subprocess.Popen(final)
+      return subprocess.Popen(final, pass_fds=self.files.keys())
     else:
       os.execvp(BWRAP_EXECUTABLE, final)
