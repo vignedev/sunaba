@@ -86,7 +86,7 @@ class Bwrap:
         self.append_arg("tmp-overlay", str(dest))
       else:  # is a tuple[rwsrc, workdir]
         rwsrc, workdir = rw
-        self.append_arg("overlay", str(rwsrc), str(workdir))
+        self.append_arg("overlay", str(rwsrc), str(workdir), str(dest))
     return self
 
   # environments
