@@ -87,6 +87,7 @@ class Bwrap:
       else:  # is a tuple[rwsrc, workdir]
         rwsrc, workdir = rw
         self.append_arg("overlay", str(rwsrc), str(workdir))
+    return self
 
   # environments
   def unset_env(self, key: str) -> typing.Self:
