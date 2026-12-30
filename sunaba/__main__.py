@@ -197,7 +197,7 @@ Additionally, there are certain "helper" arguments that are expanded if used in 
     parser.error("cannot have empty sandboxed command line")
 
   [arg0, *argv] = sandboxed_cmd
-  sandbox.run(arg0, argv)
+  sandbox.run(arg0, argv, popen=False)
 
 
 if __name__ == "__main__":
